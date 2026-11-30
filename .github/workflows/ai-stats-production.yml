@@ -5,10 +5,11 @@ name: Weekly AI stats (production)
 
 on:
   schedule:
-    # The report lands around 9 am Central on Mondays. Cron runs in UTC: these are 10:15 am and
-    # 7:15 pm Central in winter (CST), an hour later in summer. Staging runs 10 minutes earlier.
-    - cron: "15 16 * * 1"   # Monday morning
-    - cron: "15 1 * * 2"    # Monday evening backup (01:15 UTC Tuesday)
+    # The report lands around 9 am Central on Mondays. GitHub often runs scheduled jobs late or skips
+    # them, so this tries every 2 hours from Monday 10:15 am Central (CST) through Tuesday morning.
+    # Re-running the same report changes nothing (history is keyed by report date). Staging runs 10 min earlier.
+    - cron: "15 16-22/2 * * 1"   # Monday 16:15, 18:15, 20:15, 22:15 UTC
+    - cron: "15 0-14/2 * * 2"    # Tuesday 00:15 to 14:15 UTC
   workflow_dispatch:
 
 concurrency:
