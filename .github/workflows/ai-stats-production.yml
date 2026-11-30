@@ -5,11 +5,9 @@ name: Weekly AI stats (production)
 
 on:
   schedule:
-    # The report lands around 9 am Central on Mondays. GitHub often runs scheduled jobs late or skips
-    # them, so this tries every 2 hours from Monday 10:15 am Central (CST) through Tuesday morning.
-    # Re-running the same report changes nothing (history is keyed by report date). Staging runs 10 min earlier.
-    - cron: "15 16-22/2 * * 1"   # Monday 16:15, 18:15, 20:15, 22:15 UTC
-    - cron: "15 0-14/2 * * 2"    # Tuesday 00:15 to 14:15 UTC
+    # Once every Monday morning: 10:15 am Central in winter (CST), 11:15 am in summer (cron is UTC).
+    # The ProRankTracker PDF lands in the Drive folder around 9 am. Staging runs 10 minutes earlier.
+    - cron: "15 16 * * 1"
   workflow_dispatch:
 
 concurrency:
