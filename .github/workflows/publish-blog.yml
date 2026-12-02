@@ -1,6 +1,6 @@
 # Puts new blog posts from yrocconsulting/staging on the live site automatically.
 # Runs every 30 minutes. If everything that changed since the last production deploy is blog-only
-# (posts, blog images, posts.json, tooling), it imports the content. Any other change (theme, pages)
+# (posts, blog images, posts.json, tooling incl. staging's own .github workflows), it imports the content. Any other change (theme, pages)
 # is left for a manual "Deploy to production" so it gets checked on staging first.
 name: Publish new blog posts
 
@@ -40,7 +40,7 @@ jobs:
           git -C site cat-file -e "$LIVE^{commit}" 2>/dev/null || { echo "::warning::Live commit not in recent history; run Deploy to production manually."; echo "go=no" >> "$GITHUB_OUTPUT"; exit 0; }
           git -C site diff --name-only "$LIVE" "$HEAD" > changed.txt
           cat changed.txt
-          OTHER=$(grep -vE '^(content/posts/|content/blog-images/|content/posts\.json$|tools/|\.claude/|CLAUDE\.md$|README\.md$)' changed.txt || true)
+          OTHER=$(grep -vE '^(content/posts/|content/blog-images/|content/posts\.json$|tools/|\.claude/|\.github/|CLAUDE\.md$|README\.md$)' changed.txt || true)
           if [ -n "$OTHER" ]; then
             echo "::notice::Site changes besides blog posts are waiting for review; run Deploy to production when ready:"
             echo "$OTHER"

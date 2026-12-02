@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       source_ref:
-        description: "Branch or commit of yrocconsulting/staging (blank = its default branch)"
+        description: "Branch or commit of yrocconsulting/staging (blank = main)"
         default: ""
       force_content:
         description: "Overwrite pages even if they were edited in WordPress"
@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: yrocconsulting/staging
-          ref: ${{ inputs.source_ref }}
+          ref: ${{ inputs.source_ref || 'main' }}
 
       - uses: actions/checkout@v4
         with:
