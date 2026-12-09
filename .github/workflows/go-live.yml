@@ -8,7 +8,7 @@ on:
       step:
         description: "Step to run"
         type: choice
-        options: [backup, build, switch, rollback]
+        options: [backup, build, switch, rollback, health]
       admin_email:
         description: "Email for the new admin account (build step)"
         default: "bradley@yrocconsulting.com"
